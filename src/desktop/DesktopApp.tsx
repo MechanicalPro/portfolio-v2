@@ -107,11 +107,11 @@ export function DesktopApp() {
         id="profile"
         className="hero-mist-gradient hero-with-emblem border-b border-black/[0.06] scroll-mt-14 py-5 sm:py-7"
       >
-        <div className="hero-mark-layer" aria-hidden="true">
-          <img src="./assets/images/bg-mark-v2.svg" alt="" className="hero-mark-main" />
-        </div>
-        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="profile-grid grid">
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="hero-emblem-medallion" aria-hidden="true">
+            <img src="./assets/images/bg-mark-v2.svg" alt="" className="hero-mark-main" />
+          </div>
+          <div className="relative z-10 profile-grid grid">
             {/* Identity and experience */}
             <div className="min-w-0 profile-intro">
               <div className="identity flex items-center gap-3.5 sm:gap-5">

@@ -254,37 +254,66 @@ button:focus-visible, a:focus-visible {outline: 3px solid #3895fa; outline-offse
  #product-stage .segmented-dock button>div>span{font-size:12px;letter-spacing:-.02em}
 }
 
-/* Subtle ceramic-white liquid glass surfaces with natural highlights & shadows */
+/* Soft sky-blue tinted hero surface with sculpted upright university medallion */
 #profile {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 44% 58% at 86% 24%, rgba(0, 75, 155, 0.045), transparent 76%),
-    radial-gradient(ellipse 38% 52% at 22% 16%, rgba(0, 75, 155, 0.024), transparent 74%),
-    linear-gradient(180deg, #ffffff 0%, #fafbfd 56%, #f3f6fa 100%);
+    radial-gradient(ellipse 36% 62% at 43% 38%, rgba(154, 204, 252, 0.25), rgba(208, 232, 255, 0.11) 58%, transparent 84%),
+    radial-gradient(ellipse 46% 56% at 86% 20%, rgba(176, 214, 252, 0.18), transparent 76%),
+    linear-gradient(155deg, #f9fcff 0%, #f1f7fe 54%, #e9f2fc 100%);
   padding-block:clamp(22px,2.8vw,38px);
 }
 
-/* Artistic university emblem background watermark (Desktop) */
-.hero-mark-layer {
+/* Upright sculpted glass-relief emblem medallion confined to the red-box zone */
+.hero-emblem-medallion {
   position: absolute;
-  inset: 0;
+  left: clamp(292px, 29.6%, 330px);
+  top: -4px;
+  width: clamp(224px, 22.2%, 246px);
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
   pointer-events: none;
   user-select: none;
   z-index: 0;
-  overflow: hidden;
+  padding: 5px;
+  background: radial-gradient(
+    circle at 28% 22%,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(226, 241, 255, 0.48) 52%,
+    rgba(184, 218, 252, 0.36) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 2.5px 2.5px 5px rgba(255, 255, 255, 0.98),
+    inset -2.5px -3px 7px rgba(14, 82, 162, 0.13),
+    0 0 0 1px rgba(16, 88, 172, 0.065),
+    0 14px 30px -10px rgba(12, 74, 150, 0.16),
+    0 4px 10px -3px rgba(12, 74, 150, 0.09);
+}
+
+.hero-emblem-medallion::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse 74% 46% at 28% 18%,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.16) 52%,
+    transparent 76%
+  );
 }
 
 .hero-mark-main {
-  position: absolute;
-  left: 46%;
-  top: 47%;
-  width: clamp(370px, 32vw, 460px);
-  height: auto;
-  transform: translate(-50%, -50%) rotate(-5deg);
-  opacity: 0.068;
-  -webkit-mask-image: radial-gradient(circle at 52% 46%, rgba(0,0,0,1) 32%, rgba(0,0,0,0.72) 68%, rgba(0,0,0,0.16) 90%, transparent 100%);
-  mask-image: radial-gradient(circle at 52% 46%, rgba(0,0,0,1) 32%, rgba(0,0,0,0.72) 68%, rgba(0,0,0,0.16) 90%, transparent 100%);
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  opacity: 0.21;
+  filter:
+    drop-shadow(-1px -1px 0px rgba(255, 255, 255, 0.92))
+    drop-shadow(1.5px 2px 2.5px rgba(8, 60, 128, 0.18));
 }
 
 .portrait.portrait-v2 {

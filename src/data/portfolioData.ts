@@ -32,7 +32,7 @@ export const PROFILE = {
       school: '华南理工大学',
       college: '机械与汽车工程学院',
       major: '低空技术与工程',
-      badge: '硕士 · 推免学硕',
+      badge: '985硕士 · 推免学硕',
       period: '2027.09-2030.06',
       primary: true,
     },

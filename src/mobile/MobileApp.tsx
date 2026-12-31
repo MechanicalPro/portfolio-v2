@@ -145,11 +145,11 @@ export function MobileApp() {
         id="profile"
         className="hero-mist-gradient border-b border-black/[0.06] scroll-mt-14"
       >
-        <div className="mobile-mark-layer" aria-hidden="true">
-          <img src="./assets/images/bg-mark-v2.svg" alt="" className="mobile-mark-emblem" />
-        </div>
-        <div className="relative z-10 mx-auto max-w-6xl px-4">
-          <div className="min-w-0 profile-intro">
+        <div className="relative mx-auto max-w-6xl px-4">
+          <div className="mobile-emblem-medallion" aria-hidden="true">
+            <img src="./assets/images/bg-mark-v2.svg" alt="" className="mobile-mark-emblem" />
+          </div>
+          <div className="relative z-10 min-w-0 profile-intro">
             {/* Always visible: Portrait + Name */}
             <div className="identity mobile-identity-v2 flex items-center gap-3.5">
               <div className="portrait shrink-0 overflow-hidden bg-[#ECEEF2] ring-1 ring-black/10">
