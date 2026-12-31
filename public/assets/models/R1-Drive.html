@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R1 整车 · 机械结构</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202629;background:#f5f6f6;font:14px "Segoe UI","Microsoft YaHei",sans-serif}main{height:100vh;height:100dvh;min-height:360px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 48% 42%,#fff,#eff1f2 85%)}header,.row,button,.tools,.dock,footer{display:flex;align-items:center}header{height:62px;border-bottom:1px solid #23313b19;padding:0 3.4%;gap:15px;color:#62696f;font-size:13px}header b{font-weight:600;color:#202629}header span{color:#aeb4b7}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}header svg{color:#e05c25;width:25px;height:25px}section{position:absolute;inset:62px 0 0}#stage,canvas{width:100%;height:100%;display:block}canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.info{position:absolute;top:5%;left:3.5%;pointer-events:none}small{font:600 12px Consolas,monospace;letter-spacing:1.7px;color:#636d75}small:before{content:"";display:inline-block;width:20px;height:2px;background:#ec6429;vertical-align:middle;margin-right:10px}h1{font-size:clamp(25px,2.8vw,44px);margin:9px 0;letter-spacing:-.04em;font-weight:650}.tools{position:absolute;right:3.5%;top:5%;gap:7px}button{justify-content:center;gap:7px;cursor:pointer;border:1px solid #dce0e2;background:#ffffffea;color:#37414a;border-radius:10px;height:40px;min-width:40px;font:inherit;font-weight:500}button:hover{background:#e8ecee}button:focus-visible{outline:2px solid #ee692f}.dock{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);background:#fff;padding:6px;border:1px solid #18253214;border-radius:16px;box-shadow:0 7px 25px #2336490e,0 2px 4px #2635430a;gap:3px;white-space:nowrap}.dock button{padding:0 16px;border:0}.dock [aria-pressed=true]{background:#252c32;color:white}.dock label{border-left:1px solid #ddd;margin:0 10px;padding-left:18px;display:flex;gap:10px;align-items:center}input{accent-color:#e96730;width:110px;cursor:pointer}output{width:35px;text-align:right;font:13px Consolas,monospace}footer{position:absolute;bottom:8%;left:3.5%;font-size:13px;color:#68717a;gap:10px;pointer-events:none}footer i{width:3px;height:3px;border-radius:50%;background:#9fa6ab}#axis{position:absolute;right:3.3%;bottom:5%;width:90px;height:90px;pointer-events:none;font:600 11px monospace}#msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+@media(max-width:1050px){footer{bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap}.dock{bottom:8%}}
+@media(max-width:620px){header{height:48px;gap:8px;font-size:12px}section{top:48px}.dock button{padding:0 10px;font-size:13px}.dock label{margin:0 5px;padding-left:9px;gap:4px}input{width:17vw}#axis{bottom:17%;width:66px;height:66px}footer{font-size:11px}.info,.tools{top:4%}.tools button{min-width:35px;height:35px}small{font-size:10px}}
+@media(max-height:520px){header,footer,#axis{display:none}section{top:0}.dock{bottom:2%;scale:.88;transform-origin:left}h1{font-size:20px}}
+
+.embed header,.embed .info{display:none}.embed section{top:0}
+
+button[hidden]{display:none}main{filter:grayscale(1)}.dock{bottom:3%}.tools{gap:4px}.tools button{font:21px Arial}.info{top:4%}footer{bottom:5%}#axis{bottom:3%;width:72px;height:72px}h1{font-size:clamp(22px,2.5vw,36px)}
+@media(max-width:1050px){footer{display:none}}
+@media(max-width:620px){.tools{top:3%}h1{font-size:19px}#axis{display:none}.dock{bottom:4%}}
+@media(max-height:520px){.info{display:none}.dock{bottom:2%}}
+</style>
+<main>
+<header><svg viewBox="0 0 24 24"><path d="M12 2 22 7 12 12 2 7Z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg>项目经历<span>/</span>ROBOCON 篮球机器人<span>/</span><b>机械结构</b></header>
+<section>
+<div id="stage"></div><div id="msg">正在载入装配体…</div>
+<div class="info"><small>ROBOCON  /  R1</small><h1>R1 整车</h1></div>
+
+<div class="tools"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">+</button><button id="home" aria-label="复位视角" title="复位视角"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div>
+<footer>拖动旋转<i></i>滚轮缩放<i></i>双击切换视图</footer>
+<div class="dock"><button id="all" aria-pressed="true">整车</button><button id="detail" aria-pressed="false">双电机爆炸图</button><button id="pair" hidden aria-pressed="false">带轮配合</button></div>
+<svg viewBox="-45 -45 90 90" id="axis"></svg>
+</section></main>
+<script src="./three.min.js"></script>
+<script src="./model-loader.js"></script>
+<script>
+(async()=>{
+const $=s=>document.querySelector(s),T=THREE,V=T.Vector3,Q=T.Quaternion,stage=$('#stage');
+if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');
+const raw=await window.loadModelBuffer('./R1-Drive.dat','R1-Drive');
+const renderer=window.createSafeWebGLRenderer(T),canvas=renderer.domElement;
+stage.append(canvas);$('#msg').remove();
+const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,1,6000),root=new T.Group();
+camera.position.z=2500;scene.add(root);
+const moves=[[0, 0, 0], [-28, 0, 0], [28, 0, 0], [-74, 0, 0], [74, 0, 0], [-125, 0, 0], [125, 0, 0], [-154, 98, 0], [154, 98, 0], [-205, 0, 0], [205, 0, 0], [0, -68, 40], [0, -116, -40], [0, 0, 45], [-44, 12, 0], [44, 12, 0], [0, 12, 0]].map(a=>new V(...a));
+const mats=['#282828','#cccccc'].map((color,i)=>new T.ShaderMaterial({precision:'highp',side:T.DoubleSide,uniforms:{tint:{value:new V(...color.slice(1).match(/../g).map(v=>parseInt(v,16)/255))},shine:{value:[.63,.50,.78,.83,.19,.78][i]}},
+vertexShader:`attribute float ao; varying float A;varying vec3 N;varying vec3 P;
+void main(){N=normalMatrix*normal;P=position;A=ao;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:`uniform vec3 tint;uniform float shine;varying float A;varying vec3 N;varying vec3 P;
+float panel(float u,float d,float f){return 1.-smoothstep(d,d+f,abs(u));}
+void main(){
+vec3 n=normalize(N)*(gl_FrontFacing?1.:-1.);
+vec3 r=reflect(vec3(0.,0.,-1.),n);
+vec3 q=normalize(r+.0007*P);
+float key=dot(n,normalize(vec3(-.42,.8,.52)));
+float rim=pow(1.-abs(n.z),3.);
+float u=q.y-.25*q.x;
+float v=q.x+.28*q.y;
+float spec=.24*panel(u-.64,.11,.22)+.38*panel(v+.84,.035,.10)
+ +.19*panel(v-.61,.07,.22)+.33*panel(u+.73,.018,.05)
+ +.18*panel(u-.43,.006,.04)+.31*rim;
+float light=.52+.38*key+.20*n.z+.12*q.y-.15*panel(u+.23,.05,.18);
+vec3 col=tint*light+shine*(spec+.13*max(0.,q.y));
+float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5;
+col=min(col,vec3(.94))*(A*.94+.06)+.009+grain*.022;
+gl_FragColor=vec4(col,1.);}`}));
+let pos=0;
+function read(Type,n){let start=pos;pos+=Type.BYTES_PER_ELEMENT*n;return new Type(raw.slice(start,pos))}
+for(const [g,c,n,m] of [[0, 0, 188000, 427893], [0, 1, 237146, 501264], [1, 1, 6148, 18405], [2, 1, 6420, 19371], [3, 0, 5656, 20121], [4, 0, 5656, 20121], [5, 0, 3318, 13365], [5, 1, 3284, 9438], [6, 0, 3315, 13362], [6, 1, 3294, 9450], [9, 0, 1452, 4656], [10, 0, 1452, 4656]]){
+ const geo=new T.BufferGeometry();
+ geo.setAttribute('position',new T.BufferAttribute(window.scaleInt16(read(Int16Array,n*3),1/40),3));
+ geo.setAttribute('normal',new T.BufferAttribute(read(Int8Array,n*3),3,true));
+ geo.setAttribute("ao",new T.BufferAttribute(read(Uint8Array,n),1,true));
+ geo.setIndex(new T.BufferAttribute(read(n>65535?Uint32Array:Uint16Array,m),1));
+ let mesh=new T.Mesh(geo,mats[c]);mesh.userData.g=g;root.add(mesh);
+}
+let w,h,dirty=0,t=0,target=0,zoom=1,anim=0;
+const full=new Q().setFromEuler(new T.Euler(.17,2.513,0)),q=full.clone(),saved=full.clone(),center=new V(0,-321.133,-57.579);
+const focus=()=>new Q().setFromEuler(new T.Euler(.18,-.295,0,'YXZ'));
+let savedZoom=1,pair=0;
+for(const m of root.children){
+ m.geometry.computeBoundingBox();
+ if(!m.userData.g){m.material=m.material.clone();m.material.transparent=true;m.material.uniforms.fade={value:1};m.material.fragmentShader='uniform float fade;'+m.material.fragmentShader.replace('vec4(col,1.)','vec4(col,fade)')}
+}
+const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+function draw(){
+ if(!w||!h)return;
+ const f=smooth(t/.6),e=smooth((t-.44)/.56);
+ root.quaternion.copy(q);
+ let rx=0,ry=0;
+ for(const m of root.children){
+  let g=m.userData.g;
+  m.position.copy(moves[g]).multiplyScalar(e).addScaledVector(center,-f);
+  if(!g){m.visible=t<.32;m.material.uniforms.fade.value=1-smooth(t/.32);continue}
+  m.visible=pair<1||g<=2;
+  if(g<=2){
+    const pivot=new V(g===1?-10:10,-321.133,-57.579);
+    m.rotation.y=(g===1?-1:1)*pair*1.01;
+    m.position.add(pivot.clone().sub(pivot.applyQuaternion(m.quaternion)));
+  }
+  let {min:a,max:b}=m.geometry.boundingBox;
+  for(let x of [a.x,b.x])for(let y of [a.y,b.y])for(let z of [a.z,b.z]){
+   let v=new V(x,y,z).addScaledVector(moves[g],e).sub(center).applyQuaternion(q);
+   rx=Math.max(rx,Math.abs(v.x));ry=Math.max(ry,Math.abs(v.y));
+  }
+ }
+ const ax=new V(1,0,0).applyQuaternion(q.clone().invert());
+ const base=Math.min(h*.82/1680,w*.46/Math.min(840,Math.abs(ax.x)*364+Math.abs(ax.y)*744+Math.abs(ax.z)*438));
+ const detail=Math.min(w*.45/rx,h*(w<600?.33:.345)/ry);
+ const scale=zoom*Math.pow(Math.min(w*.455/66,h*.31/30)/detail,pair)*base*Math.pow(detail/base,smooth((t-.13)/.62));
+ camera.left=-w/2/scale;camera.right=-camera.left;camera.top=h/2/scale;camera.bottom=-camera.top;camera.updateProjectionMatrix();
+ root.position.y=(w<600?0:24)/scale;
+ renderer.render(scene,camera);
+ $('#axis').innerHTML=['#c66039','#43796e','#466b9e'].map((color,i)=>{
+ let v=new V().setComponent(i,1).applyQuaternion(root.quaternion),x=26*v.x,y=-26*v.y;
+ return '<g stroke="'+color+'" fill="'+color+'"><path d="M0 0L'+x+' '+y+'"/><circle cx="'+x+'" cy="'+y+'" r="2"/><text stroke="none" text-anchor="middle" x="'+x*1.43+'" y="'+(y*1.43+4)+'">'+'XYZ'[i]+'</text></g>'}).join('');
+}
+function queue(){if(!dirty)dirty=requestAnimationFrame(()=>{dirty=0;draw()})}
+new ResizeObserver(()=>{w=stage.clientWidth;h=stage.clientHeight;if(!w||!h)return;renderer.setPixelRatio(window.getSafePixelRatio(w,h));renderer.setSize(w,h);draw()}).observe(stage);
+function set(value,animated=true){
+ pair=0;
+ cancelAnimationFrame(anim);
+ if(t===0&&value){saved.copy(q);savedZoom=zoom}
+ target=Number(value)>0?1:0;
+ $('#pair').hidden=!target;$('#pair').setAttribute('aria-pressed',false);
+ $('#all').setAttribute('aria-pressed',!target);$('#detail').setAttribute('aria-pressed',!!target);
+ $('h1').textContent=target?'双电机并联':'R1 整车';
+ $('small').textContent=target?'R1  /  发射机构':'ROBOCON  /  R1';
+ const start=t,a=q.clone(),b=target?focus():saved,z=zoom,now=performance.now();
+ const duration=animated&&!matchMedia('(prefers-reduced-motion:reduce)').matches?1050:0;
+ function tick(time){
+  const u=duration?Math.min(1,(time-now)/duration):1;
+  t=start+(target-start)*u;
+  const k=smooth(target?u/.62:(u-.38)/.62);
+  q.slerpQuaternions(a,b,k);zoom=z+((target?1:savedZoom)-z)*k;
+  anim=u<1?requestAnimationFrame(tick):0;draw()
+ }
+ tick(now)
+}
+function home(){if(anim)return;if(pair){zoom=1;q.identity();queue();return}q.copy(target?focus():full);zoom=1;queue()}
+function magnify(f){if(!anim){zoom=Math.max(.45,Math.min(6,zoom*f));queue()}}
+const toggle=()=>set(!target);
+$('#home').onclick=home;$('#minus').onclick=()=>magnify(.8);$('#plus').onclick=()=>magnify(1.25);
+$('#all').onclick=()=>set(0);$('#detail').onclick=()=>set(1);
+const pts=new Map();let last=null;
+const dist=()=>{let [a,b]=pts.values();return Math.hypot(a.x-b.x,a.y-b.y)};
+canvas.onpointerdown=e=>{
+ if(e.button!==0)return;
+ canvas.setPointerCapture(e.pointerId);
+ pts.set(e.pointerId,{x:e.clientX,y:e.clientY,d:0});
+ if(pts.size>1){last=null;pts.forEach(p=>p.d=100)}
+};
+canvas.onpointermove=e=>{
+ const p=pts.get(e.pointerId);if(!p)return;
+ const prev=pts.size===2?dist():0,dx=e.clientX-p.x,dy=e.clientY-p.y;
+ p.x=e.clientX;p.y=e.clientY;p.d+=Math.hypot(dx,dy);
+ if(anim)return;
+ if(pts.size===2&&prev>1)magnify(dist()/prev);
+ if(pts.size===1){q.premultiply(new Q().setFromEuler(new T.Euler(dy*.008,dx*.008,0))).normalize();queue()}
+};
+canvas.onpointerup=e=>{
+ let p=pts.get(e.pointerId);pts.delete(e.pointerId);
+ if(!p||p.d>6||e.pointerType==='mouse')return;
+ let time=performance.now();
+ if(last&&time-last.time<350&&Math.hypot(p.x-last.x,p.y-last.y)<28){last=null;toggle()}else last={time,...p}
+};
+canvas.onlostpointercapture=canvas.onpointercancel=e=>pts.delete(e.pointerId);
+canvas.ondblclick=e=>{if(e.pointerType!=='touch'&&!e.sourceCapabilities?.firesTouchEvents)toggle()};
+canvas.addEventListener('wheel',e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*(e.deltaMode?.04:.0013)))},{passive:false});
+window.MechanicalViewer={setExplosion:set,toggle,resetView:home,get progress(){return t}};window.dispatchEvent(new Event("mechanical-ready"));window.notifyViewerReady('R1-Drive');
+
+$('#pair').onclick=()=>{
+ if(anim||!target)return;
+ const next=pair?0:1,from=pair,old=q.clone(),end=next?new Q():focus(),now=performance.now(),z=zoom;
+ $('#pair').setAttribute('aria-pressed',!!next);
+ $('h1').textContent=next?'四凸台与四槽':'双电机并联';
+ function step(ts){
+  const u=Math.min(1,(ts-now)/500),k=smooth(u);
+  pair=from+(next-from)*k;q.slerpQuaternions(old,end,k);zoom=z+(1-z)*k;
+  anim=u<1?requestAnimationFrame(step):0;draw()
+ }
+ anim=requestAnimationFrame(step)
+};
+})().catch(e=>{console.error(e);window.notifyViewerError('R1-Drive',e);const msg=document.querySelector('#msg');if(msg)msg.textContent='模型加载失败，请使用支持 WebGL 的新版浏览器。'})
+</script></html>

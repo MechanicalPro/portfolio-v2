@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 嵌入示例
+<iframe title="RV 关节模组机械结构" src="./RV6010-v2.html?embed=1" style="width:100%;height:72vh;min-height:420px;border:0" allowfullscreen loading="lazy"></iframe>
+同源页面可在模型就绪后调用 iframe.contentWindow.MechanicalViewer
+setExplosion(0..1, animated=true) / toggle() / resetView() / progress
+-->
+<title>RV 关节模组 · 机械结构</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202629;background:#f5f6f6;font:14px "Segoe UI","Microsoft YaHei",sans-serif}main{height:100vh;height:100dvh;min-height:360px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 48% 42%,#fff,#eff1f2 85%)}header,.row,button,.tools,.dock,footer{display:flex;align-items:center}header{height:62px;border-bottom:1px solid #23313b19;padding:0 3.4%;gap:15px;color:#62696f;font-size:13px}header b{font-weight:600;color:#202629}header span{color:#aeb4b7}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}header svg{color:#0071e3;width:25px;height:25px}section{position:absolute;inset:62px 0 0}#stage,canvas{width:100%;height:100%;display:block}canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.info{position:absolute;top:5%;left:3.5%;pointer-events:none}small{font:600 12px Consolas,monospace;letter-spacing:1.7px;color:#636d75}small:before{content:"";display:inline-block;width:20px;height:2px;background:#0071e3;vertical-align:middle;margin-right:10px}h1{font-size:clamp(25px,2.8vw,44px);margin:9px 0;letter-spacing:-.04em;font-weight:650}.tools{position:absolute;right:3.5%;top:5%;gap:7px}button{justify-content:center;gap:7px;cursor:pointer;border:1px solid #dce0e2;background:#ffffffea;color:#37414a;border-radius:10px;height:40px;min-width:40px;font:inherit;font-weight:500}button:hover{background:#e8ecee}button:focus-visible{outline:2px solid #0071e3}.dock{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);background:#fff;padding:6px;border:1px solid #18253214;border-radius:16px;box-shadow:0 7px 25px #2336490e,0 2px 4px #2635430a;gap:3px;white-space:nowrap}.dock button{padding:0 16px;border:0}.dock [aria-pressed=true]{background:#252c32;color:white}.dock label{border-left:1px solid #ddd;margin:0 10px;padding-left:18px;display:flex;gap:10px;align-items:center}input{accent-color:#0071e3;width:110px;cursor:pointer}output{width:35px;text-align:right;font:13px Consolas,monospace}footer{position:absolute;bottom:8%;left:3.5%;font-size:13px;color:#68717a;gap:10px;pointer-events:none}footer i{width:3px;height:3px;border-radius:50%;background:#9fa6ab}#axis{position:absolute;right:3.3%;bottom:5%;width:90px;height:90px;pointer-events:none;font:600 11px monospace}#msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+@media(max-width:1050px){footer{bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap}.dock{bottom:8%}}
+@media(max-width:620px){header{height:48px;gap:8px;font-size:12px}section{top:48px}.dock button{padding:0 10px;font-size:13px}.dock label{margin:0 5px;padding-left:9px;gap:4px}input{width:17vw}#axis{bottom:17%;width:66px;height:66px}footer{font-size:11px}.info,.tools{top:4%}.tools button{min-width:35px;height:35px}small{font-size:10px}}
+@media(max-height:520px){header,footer,#axis{display:none}section{top:0}.dock{bottom:2%;scale:.88;transform-origin:left}h1{font-size:20px}}
+
+.embed header,.embed .info{display:none}.embed section{top:0}
+#stage:before{content:"";position:absolute;bottom:14%;left:50%;transform:translateX(-50%);width:min(62vw,64vh);height:10%;background:radial-gradient(ellipse,#24314126,transparent 69%);opacity:var(--shadow,1);pointer-events:none}
+canvas{position:relative}
+input[type=range]{appearance:none;height:4px;border-radius:4px;background:linear-gradient(to right,#0071e3 var(--pct,0%),#e4e8eb var(--pct,0%))}
+input::-webkit-slider-thumb{appearance:none;background:#0071e3;width:14px;height:14px;border-radius:100%}
+@media(max-width:620px){#stage:before{bottom:20%}}
+</style>
+<main>
+<header><svg viewBox="0 0 24 24"><path d="M12 2 22 7 12 12 2 7Z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg>项目经历<span>/</span>RV 关节模组研发<span>/</span><b>机械结构</b></header>
+<section>
+<div id="stage"></div><div id="msg">正在载入装配体…</div>
+<div class="info"><small>RV–6010</small><h1>RV 关节模组</h1></div>
+<div class="tools"><button id="reset" title="复位视角" aria-label="复位视角"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id="full" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button></div>
+<footer><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>左键旋转<i></i>滚轮缩放<i></i>双击展开 / 收合</footer>
+<div class="dock"><button id="close" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10"/></svg>装配图</button><button id="open"><svg viewBox="0 0 24 24"><path d="M12 2 22 7 12 12 2 7Z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg>爆炸图</button><label><input aria-label="展开程度" type="range" min="0" max="100" value="0"><output>0%</output></label></div>
+<svg viewBox="-45 -45 90 90" id="axis"></svg>
+</section></main>
+<script src="./three.min.js"></script>
+<script src="./model-loader.js"></script>
+<script>
+(async()=>{
+const $=s=>document.querySelector(s),T=THREE,V=T.Vector3,Q=T.Quaternion,stage=$('#stage'),slider=$('input');
+if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('embed');
+const raw=await window.loadModelBuffer('./RV6010-v2.dat','RV6010-v2');
+const renderer=window.createSafeWebGLRenderer(T),canvas=renderer.domElement;
+stage.append(canvas);$('#msg').remove();
+const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,1,1800),root=new T.Group();
+camera.position.z=850;scene.add(root);
+const offsets=[-200,-162,-127,-92,-65,-32,6,40,68,99,145,203,181];
+const mats=['#262626','#d7d7d7','#676768','#c69a62','#126057','#da773e'].map((color,i)=>new T.ShaderMaterial({precision:'highp',side:T.DoubleSide,uniforms:{tint:{value:new V(...color.slice(1).match(/../g).map(v=>parseInt(v,16)/255))},shine:{value:[.63,.87,.78,.83,.19,.78][i]}},
+vertexShader:`attribute float ao; varying float A;varying vec3 N;varying vec3 P;
+void main(){N=normalMatrix*normal;P=position;A=ao;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:`uniform vec3 tint;uniform float shine;varying float A;varying vec3 N;varying vec3 P;
+float panel(float u,float d,float f){return 1.-smoothstep(d,d+f,abs(u));}
+void main(){
+vec3 n=normalize(N)*(gl_FrontFacing?1.:-1.);
+vec3 r=reflect(vec3(0.,0.,-1.),n);
+vec3 q=normalize(r+.003*P);
+float key=dot(n,normalize(vec3(-.42,.8,.52)));
+float rim=pow(1.-abs(n.z),3.);
+float u=q.y-.25*q.x;
+float v=q.x+.28*q.y;
+float spec=.24*panel(u-.64,.11,.22)+.38*panel(v+.84,.035,.10)
+ +.19*panel(v-.61,.07,.22)+.33*panel(u+.73,.018,.05)
+ +.18*panel(u-.43,.006,.04)+.31*rim;
+float light=.52+.38*key+.20*n.z+.12*q.y-.15*panel(u+.23,.05,.18);
+vec3 col=tint*light+shine*(spec+.13*max(0.,q.y));
+float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5;
+col=col*(A*.94+.06)+.009+grain*.022;
+gl_FragColor=vec4(col,1.);}`}));
+let pos=0;
+function read(Type,n){let start=pos;pos+=Type.BYTES_PER_ELEMENT*n;return new Type(raw.slice(start,pos))}
+for(const [g,c,n,m] of [[0, 0, 11500, 35439], [1, 1, 5528, 16788], [1, 2, 4000, 12036], [2, 2, 4622, 13731], [3, 1, 2130, 6516], [3, 2, 1320, 3960], [4, 1, 2132, 6528], [4, 2, 1320, 3960], [5, 1, 7720, 23040], [5, 2, 17280, 51840], [6, 0, 4211, 13194], [6, 1, 4180, 12756], [6, 2, 1320, 3960], [7, 2, 4988, 14964], [7, 3, 7312, 18228], [8, 1, 5016, 14832], [8, 2, 5872, 13890], [9, 0, 4053, 12330], [10, 1, 2659, 8028], [10, 2, 4012, 9684], [11, 1, 14255, 34926], [11, 2, 85769, 205590], [11, 4, 2002, 6408], [12, 5, 6684, 19176]]){
+ const geo=new T.BufferGeometry();
+ geo.setAttribute('position',new T.BufferAttribute(window.scaleInt16(read(Int16Array,n*3),1/200),3));
+ geo.setAttribute('normal',new T.BufferAttribute(read(Int8Array,n*3),3,true));
+ geo.setAttribute("ao",new T.BufferAttribute(read(Uint8Array,n),1,true));
+ geo.setIndex(new T.BufferAttribute(read(n>65535?Uint32Array:Uint16Array,m),1));
+ let mesh=new T.Mesh(geo,mats[c]);mesh.userData.shift=offsets[g];root.add(mesh);
+}
+let t=0,zoom=1,target=0,frame=0,w,h,dirty=0;
+const orientation=new Q(),Y=new V(0,1,0);
+function home(){zoom=1;orientation.identity();draw()}
+function draw(){
+ if(!w||!h)return;
+ const portrait=w/h<.85,angle=portrait?1.19:.33,tilt=.74-.44*t;
+ const axis=new V(Math.cos(angle)*Math.cos(tilt),Math.sin(angle)*Math.cos(tilt),-Math.sin(tilt));
+ root.quaternion.copy(orientation).multiply(new Q().setFromUnitVectors(Y,axis));
+ root.children.forEach(m=>m.position.y=m.userData.shift*t);
+ const span=76+403*t,unit=Y.clone().applyQuaternion(root.quaternion);
+ const fit=d=>span*Math.abs(d)+80*Math.sqrt(Math.max(0,1-d*d));
+ const scale=zoom*Math.min(w*.91/Math.max(107,fit(unit.x)),h*(portrait?.58:.69)/Math.max(107,fit(unit.y)));
+ camera.left=-w/2/scale;camera.right=-camera.left;camera.top=h/2/scale;camera.bottom=-camera.top;camera.updateProjectionMatrix();
+ root.position.y=(portrait?.006:.025)*h/scale;
+ renderer.render(scene,camera);
+ const pct=Math.round(t*100);stage.style.setProperty('--shadow',Math.max(0,1-t*3));slider.style.setProperty('--pct',pct+'%');slider.value=pct;$('output').textContent=pct+'%';
+ $('#open').setAttribute('aria-pressed',pct===100);$('#close').setAttribute('aria-pressed',pct===0);
+ $('#axis').innerHTML=['#c66039','#43796e','#466b9e'].map((color,i)=>{
+ let v=new V().setComponent(i,1).applyQuaternion(root.quaternion),x=26*v.x,y=-26*v.y;
+ return '<g stroke="'+color+'" fill="'+color+'"><path d="M0 0L'+x+' '+y+'"/><circle cx="'+x+'" cy="'+y+'" r="2"/><text stroke="none" text-anchor="middle" x="'+x*1.43+'" y="'+(y*1.43+4)+'">'+'XYZ'[i]+'</text></g>'}).join('');
+}
+function queue(){if(!dirty)dirty=requestAnimationFrame(()=>{dirty=0;draw()})}
+new ResizeObserver(()=>{w=stage.clientWidth;h=stage.clientHeight;if(!w||!h)return;renderer.setPixelRatio(window.getSafePixelRatio(w,h));renderer.setSize(w,h);draw()}).observe(stage);
+function set(value,animated=true){
+ if(!Number.isFinite(value))return;cancelAnimationFrame(frame);frame=0;target=Math.min(1,Math.max(0,value));
+ const start=t,now=performance.now(),duration=animated&&!matchMedia('(prefers-reduced-motion:reduce)').matches?850:0;
+ function step(time){let u=duration?Math.min(1,Math.max(0,(time-now)/duration)):1;t=start+(target-start)*u*u*(3-2*u);draw();frame=u<1?requestAnimationFrame(step):0}
+ step(now)
+}
+const toggle=()=>set(target>.5?0:1);
+$('#open').onclick=()=>set(1);$('#close').onclick=()=>set(0);slider.oninput=()=>set(+slider.value/100,false);
+$('#reset').onclick=home;$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('main').requestFullscreen();
+let drag,lastTap=0;
+canvas.onpointerdown=e=>{if(e.button!==0||!e.isPrimary)return;canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,id:e.pointerId,d:0}};
+canvas.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;
+ let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.d+=Math.hypot(dx,dy);
+ orientation.premultiply(new Q().setFromEuler(new T.Euler(dy*.009,dx*.009,0))).normalize();queue()};
+canvas.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;
+ if(drag.d<5&&e.pointerType==='touch'){let now=Date.now();if(now-lastTap<340){toggle();lastTap=0}else lastTap=now}drag=null};
+canvas.onpointercancel=()=>drag=null;
+canvas.ondblclick=e=>{if(e.pointerType!=='touch'&&!(e.sourceCapabilities?.firesTouchEvents))toggle()};
+canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.4,Math.min(5,zoom*Math.exp(-e.deltaY*.001)));queue()};
+window.MechanicalViewer=window.RV6010={setExplosion:set,resetView:home,toggle,get progress(){return t}};window.dispatchEvent(new Event("mechanical-ready"));window.notifyViewerReady('RV6010-v2');
+})().catch(e=>{console.error(e);window.notifyViewerError('RV6010-v2',e);const msg=document.querySelector('#msg');if(msg)msg.textContent='模型加载失败，请使用支持 WebGL 的新版浏览器。'})
+</script></html>
