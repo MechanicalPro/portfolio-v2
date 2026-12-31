@@ -758,7 +758,7 @@ export function DesktopApp() {
             </div>
             <div className="mt-1 space-y-0.5 text-xs text-[#5C6370]">
               <div>
-                {PROFILE.educations[0].school} · {PROFILE.educations[0].college} · {PROFILE.educations[0].major}（{PROFILE.educations[0].badge}，{PROFILE.educations[0].period}）
+                {PROFILE.educations[0].school} · {PROFILE.educations[0].college} · {PROFILE.educations[0].major}（985硕士，{PROFILE.educations[0].period}）
               </div>
               <div>
                 {PROFILE.educations[1].school} · {PROFILE.educations[1].college} · {PROFILE.educations[1].major}（{PROFILE.educations[1].badge}，{PROFILE.educations[1].period}）

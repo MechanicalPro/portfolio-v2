@@ -8,9 +8,9 @@
   overflow: hidden;
   padding-block: 14px 18px;
   background:
-    radial-gradient(ellipse 62% 46% at 88% 18%, rgba(154, 204, 252, 0.26), rgba(210, 233, 255, 0.12) 58%, transparent 82%),
-    radial-gradient(ellipse 52% 42% at 14% 86%, rgba(180, 216, 252, 0.14), transparent 76%),
-    linear-gradient(155deg, #f9fcff 0%, #f1f7fe 56%, #e9f2fc 100%);
+    radial-gradient(ellipse 62% 46% at 88% 18%, rgba(164, 208, 252, 0.17), rgba(214, 235, 255, 0.07) 58%, transparent 82%),
+    radial-gradient(ellipse 52% 42% at 14% 86%, rgba(186, 220, 252, 0.09), transparent 76%),
+    linear-gradient(155deg, #fbfdff 0%, #f5f9fe 56%, #eff5fc 100%);
 }
 
 /* Upright sculpted light-blue glass-relief emblem medallion on Mobile */
@@ -27,17 +27,17 @@
   padding: 3.5px;
   background: radial-gradient(
     circle at 28% 22%,
-    rgba(255, 255, 255, 0.9) 0%,
-    rgba(225, 241, 255, 0.58) 52%,
-    rgba(182, 217, 252, 0.44) 100%
+    rgba(255, 255, 255, 0.64) 0%,
+    rgba(226, 241, 255, 0.36) 52%,
+    rgba(184, 218, 252, 0.26) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.68);
   box-shadow:
-    inset 2px 2px 4px rgba(255, 255, 255, 0.98),
-    inset -2px -2.5px 6px rgba(14, 82, 162, 0.14),
-    0 0 0 1px rgba(16, 88, 172, 0.07),
-    0 10px 24px -8px rgba(12, 74, 150, 0.18),
-    0 3px 8px -2px rgba(12, 74, 150, 0.1);
+    inset 1.5px 1.5px 3.5px rgba(255, 255, 255, 0.7),
+    inset -1.5px -2px 5px rgba(14, 82, 162, 0.09),
+    0 0 0 1px rgba(16, 88, 172, 0.045),
+    0 9px 20px -8px rgba(12, 74, 150, 0.11),
+    0 2.5px 7px -2px rgba(12, 74, 150, 0.06);
 }
 
 .mobile-shell .mobile-emblem-medallion::after {
@@ -47,8 +47,8 @@
   border-radius: inherit;
   background: radial-gradient(
     ellipse 74% 46% at 28% 18%,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(255, 255, 255, 0.16) 52%,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0.1) 52%,
     transparent 76%
   );
 }
@@ -58,10 +58,10 @@
   width: 100%;
   height: 100%;
   transform: none;
-  opacity: 0.27;
+  opacity: 0.185;
   filter:
-    drop-shadow(-1px -1px 0px rgba(255, 255, 255, 0.92))
-    drop-shadow(1px 1.5px 2px rgba(8, 60, 128, 0.2));
+    drop-shadow(-1px -1px 0px rgba(255, 255, 255, 0.65))
+    drop-shadow(1px 1.5px 2px rgba(8, 60, 128, 0.12));
 }
 
 .mobile-shell .mobile-identity-v2 .portrait {
